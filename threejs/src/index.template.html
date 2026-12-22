@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#0a0e12" />
+    <title>Terran — 16 km procedural terrain</title>
+    <meta name="description" content="A 16 x 16 km real-time terrain: mountains, plateaus, plains and rivers, rendered with three.js." />
+    <style>/*__CSS__*/</style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="brand">TERRAN</div>
+        <div class="sub">16 × 16 km &nbsp;·&nbsp; mountains &nbsp;·&nbsp; plateaus &nbsp;·&nbsp; plains &nbsp;·&nbsp; rivers</div>
+        <div class="bar"><div id="loader-bar"></div></div>
+        <div id="loader-label">Starting</div>
+      </div>
+    </div>
+
+    <div id="topbar">
+      <div class="chip brand-chip">TERRAN</div>
+      <div class="chip"><b id="fps">–</b> fps</div>
+      <div class="chip"><b id="chunks">–</b> chunks</div>
+      <div class="chip"><b id="tris">–</b> tris</div>
+      <div class="chip"><b id="calls">–</b> draws</div>
+      <div class="chip"><b id="alt">–</b> m</div>
+    </div>
+
+    <div id="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">World control</div>
+          <div class="panel-sub"><span id="mode-label">orbit</span> · <span id="pos">0, 0</span> · <span id="speed">–</span></div>
+        </div>
+        <button id="collapse" title="Collapse panel">–</button>
+      </div>
+
+      <div class="panel-body">
+        <section>
+          <h4>Camera</h4>
+          <div class="grid4">
+            <button data-mode="orbit" class="active">Orbit</button>
+            <button data-mode="fly">Fly</button>
+            <button data-mode="walk">Walk</button>
+            <button data-mode="tour">Tour</button>
+          </div>
+          <div class="grid4 tight">
+            <button data-preset="aerial" class="ghost">Aerial</button>
+            <button data-preset="valley" class="ghost">Valley</button>
+            <button data-preset="peak" class="ghost">Summit</button>
+            <button data-preset="walk" class="ghost">On foot</button>
+          </div>
+        </section>
+
+        <section>
+          <h4>Rendering</h4>
+          <label class="row">
+            <span>Quality</span>
+            <select id="quality">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high" selected>High</option>
+              <option value="ultra">Ultra</option>
+            </select>
+          </label>
+          <label class="row">
+            <span>Sun height</span>
+            <input id="sun-elev" type="range" min="3" max="76" value="26" />
+          </label>
+          <label class="row">
+            <span>Sun angle</span>
+            <input id="sun-az" type="range" min="0" max="360" value="128" />
+          </label>
+          <div class="toggles">
+            <label><input type="checkbox" data-toggle="trees" checked /> Forest</label>
+            <label><input type="checkbox" data-toggle="water" checked /> Water</label>
+            <label><input type="checkbox" data-toggle="clouds" checked /> Clouds</label>
+            <label><input type="checkbox" data-toggle="fog" checked /> Haze</label>
+            <label><input type="checkbox" data-toggle="shadows" checked /> Shadows</label>
+            <label><input type="checkbox" data-toggle="bloom" checked /> Bloom</label>
+            <label><input type="checkbox" data-toggle="wire" /> Wireframe</label>
+          </div>
+        </section>
+
+        <section>
+          <h4>Go to</h4>
+          <div class="grid4 tight">
+            <button data-tp="peak" class="ghost">Peak</button>
+            <button data-tp="plateau" class="ghost">Plateau</button>
+            <button data-tp="plain" class="ghost">Plains</button>
+            <button data-tp="lake" class="ghost">Lake</button>
+          </div>
+        </section>
+
+        <section class="map-section">
+          <h4>Map · 16 km</h4>
+          <canvas id="minimap" width="200" height="200"></canvas>
+        </section>
+      </div>
+    </div>
+
+    <div id="hint">
+      <span><b>Drag</b> look</span><span><b>WASD</b> move</span><span><b>Wheel</b> zoom / speed</span><span><b>Shift</b> sprint</span><span><b>1–4</b> modes</span><span><b>H</b> panel</span>
+    </div>
+
+    <div id="busy">baking light…</div>
+    <div id="toast"></div>
+
+    <script>/*__JS__*/</script>
+  </body>
+</html>

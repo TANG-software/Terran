@@ -4,6 +4,10 @@ A **16 x 16 km (256 km²) procedural mountain world** in **Godot 4.8** — mount
 plateaus, river plains and a coastline, generated from a seed at runtime and explored in first
 person, from the air, or in an orbit fly-by.
 
+> **Web build:** [`threejs/`](threejs/README.md) holds a second, independent implementation of
+> this world in three.js / WebGL — real-time in the browser, no engine install. Open
+> [`threejs/index.html`](threejs/index.html) or run `cd threejs && npm install && npm run build`.
+
 Everything is code and shaders: no baked heightmaps, no imported meshes, no texture files.
 
 ```

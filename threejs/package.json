@@ -1,0 +1,19 @@
+{
+  "name": "terran",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "16 km x 16 km real-time procedural terrain — mountains, plateaus, plains and rivers — in three.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  },
+  "keywords": ["three.js", "terrain", "procedural", "webgl", "lod", "hydrology"],
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
