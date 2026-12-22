@@ -35,10 +35,11 @@ function generate(seed) {
   erode(h, N, seed, (p) => progress(0.22 + p * 0.30, 'Carving valleys with hydraulic erosion'));
 
   progress(0.53, 'Relaxing over-steep slopes');
-  thermalErosion(h, N, 3, 24, 0.5);
+  thermalErosion(h, N, 4, 19, 0.5);
 
   progress(0.58, 'Settling sediment');
-  h = smoothPass(h, N, 0.22);
+  h = smoothPass(h, N, 0.3);
+  h = smoothPass(h, N, 0.3);
   for (let i = 0; i < h.length; i++) if (h[i] < 1.5) h[i] = 1.5;
 
   progress(0.62, 'Filling basins');
