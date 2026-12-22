@@ -1,0 +1,41 @@
+; Terran — 16 x 16 km procedural mountain world
+; Engine configuration file. Godot 4.8, Forward+ renderer.
+
+config_version=5
+
+[application]
+
+config/name="Terran"
+config/description="A 16 x 16 km procedural terrain: mountain ranges, stepped plateaus, river plains and a coastline. Chunked LOD terrain, hydrology-simulated rivers and lakes, first-person / fly / orbit controls."
+config/version="0.1.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/vsync/vsync_mode=1
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/anisotropic_filtering_level=3
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+environment/ssao/quality=2
+environment/ssil/quality=2
+occlusion_culling/use_occlusion_culling=true
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
