@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="Terran — a 16 x 16 km procedural mountain world you can walk, fly and sculpt together." />
+<title>Terran — 16 x 16 km world</title>
+<link rel="stylesheet" href="./css/style.css?v=1" />
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="loading">
+  <div class="card">
+    <h1>TERRAN</h1>
+    <p class="sub">16 &times; 16 km procedural highland</p>
+    <div class="bar"><i id="load-bar"></i></div>
+    <p class="phase" id="load-phase">booting</p>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div class="panel stats">
+    <div class="row"><span class="k">fps</span><span id="hud-fps">–</span></div>
+    <div class="row"><span class="k">alt</span><span id="hud-alt">–</span></div>
+    <div class="row"><span class="k">pos</span><span id="hud-pos">–</span></div>
+    <div class="row"><span class="k">mode</span><span id="hud-mode">fly</span></div>
+    <div class="row"><span class="k">here</span><span id="hud-players">1</span></div>
+    <div class="row"><span class="k">net</span><span id="hud-net" class="warn">connecting</span></div>
+  </div>
+
+  <div class="panel help" id="help">
+    <b>WASD</b> move &middot; <b>Shift</b> boost &middot; <b>Space/C</b> up/down<br />
+    <b>F</b> fly/walk &middot; <b>B</b> sculpt &middot; <b>[ ]</b> brush size &middot; <b>R</b> respawn
+  </div>
+
+  <div class="controls">
+    <button id="btn-mode" class="btn">walk</button>
+    <button id="btn-brush" class="btn">sculpt</button>
+  </div>
+
+  <div id="crosshair" hidden></div>
+
+  <div id="stick"><div id="stick-knob"></div></div>
+  <div id="vert">
+    <button id="btn-up" class="rbtn">▲</button>
+    <button id="btn-down" class="rbtn">▼</button>
+  </div>
+  <button id="btn-sculpt" class="rbtn sculpt">✱</button>
+
+  <div id="toast"></div>
+  <div id="stamp">v1.0.0</div>
+</div>
+
+<script type="module" src="./src/main.js?v=1"></script>
+</body>
+</html>

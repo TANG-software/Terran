@@ -1,0 +1,21 @@
+{
+  "name": "terran",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terran — a 16 x 16 km procedural mountain world in three.js you can fly, walk and sculpt together.",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "three": "^0.169.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
