@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="description" content="Terran — a 16 x 16 km procedural mountainous terrain with plateaus, plains and rivers, rendered in real time in the browser." />
+    <title>Terran — 16 × 16 km procedural terrain</title>
+    <link rel="stylesheet" href="./styles.css?v=1" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js",
+          "three/addons/": "./vendor/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud">
+      <div class="panel stats">
+        <div class="row"><span>Mode</span><b id="s-mode">Fly</b></div>
+        <div class="row"><span>X</span><b id="s-x">0</b></div>
+        <div class="row"><span>Z</span><b id="s-z">0</b></div>
+        <div class="row"><span>Alt</span><b id="s-alt">0 m</b></div>
+        <div class="row"><span>Speed</span><b id="s-spd">0 m/s</b></div>
+        <div class="row"><span>FPS</span><b id="s-fps">—</b></div>
+        <div class="row"><span>Chunks</span><b id="s-chunks">0</b></div>
+      </div>
+
+      <div class="panel settings" id="settings">
+        <div class="panel-title">World</div>
+        <label class="slider">
+          <span>Time</span>
+          <input id="time" type="range" min="0" max="24" step="0.05" value="9.5" />
+          <b id="time-val">09:30</b>
+        </label>
+        <label class="slider">
+          <span>Haze</span>
+          <input id="fog" type="range" min="0" max="100" step="1" value="42" />
+          <b id="fog-val">42</b>
+        </label>
+        <label class="slider">
+          <span>Clouds</span>
+          <input id="clouds" type="range" min="0" max="100" step="1" value="55" />
+          <b id="clouds-val">55</b>
+        </label>
+        <label class="slider">
+          <span>Quality</span>
+          <select id="quality">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <b id="quality-val">1.25×</b>
+        </label>
+        <div class="row seedrow">
+          <span>Seed</span><b id="seed">—</b>
+          <button id="regen" class="btn">New world</button>
+        </div>
+      </div>
+
+      <div class="panel minimap">
+        <canvas id="minimap" width="200" height="200"></canvas>
+        <div class="mm-foot"><span>16 × 16 km</span><span id="mm-peak">—</span></div>
+      </div>
+
+      <div class="modebar">
+        <button data-mode="walk">Walk</button>
+        <button data-mode="fly" class="active">Fly</button>
+        <button data-mode="orbit">Orbit</button>
+        <button data-mode="tour">Tour</button>
+      </div>
+
+      <div class="hint" id="hint">
+        Click to look · <b>WASD</b> move · <b>Shift</b> sprint · <b>1–4</b> modes · <b>H</b> help
+      </div>
+
+      <div class="crosshair" id="crosshair"></div>
+    </div>
+
+    <div id="joystick" class="joystick"><div class="joy-knob"></div></div>
+
+    <div id="loading" class="loading">
+      <div class="load-inner">
+        <h1>TERRAN</h1>
+        <p class="sub">16 × 16 km procedural highland</p>
+        <div class="bar"><i id="load-bar"></i></div>
+        <p class="label" id="load-label">Booting terrain engine…</p>
+        <p class="err" id="load-err"></p>
+      </div>
+    </div>
+
+    <div id="help" class="help hidden">
+      <h2>Controls</h2>
+      <div class="help-grid">
+        <div>
+          <h3>Camera</h3>
+          <p><b>1</b> Walk · <b>2</b> Fly · <b>3</b> Orbit · <b>4</b> Tour</p>
+          <p><b>Click</b> lock mouse · <b>Esc</b> release</p>
+          <p><b>WASD</b> move · <b>Shift</b> sprint · <b>Space</b> jump / rise · <b>C</b> descend</p>
+          <p><b>Wheel</b> fly speed / orbit distance</p>
+        </div>
+        <div>
+          <h3>World</h3>
+          <p><b>T</b> advance time of day · <b>N</b> night/day flip</p>
+          <p><b>R</b> generate a new world</p>
+          <p><b>F</b> wireframe · <b>H</b> hide this panel</p>
+          <p><b>M</b> minimap · <b>G</b> teleport to a landmark</p>
+        </div>
+      </div>
+      <p class="help-foot">Terrain is generated on a background thread: 1024 × 1024 heightfield, hydraulic erosion, basin filling, river routing, quadtree LOD streaming.</p>
+    </div>
+
+    <div class="stamp">Terran v1.0.0 · build 2026-12-22 18:48 IST</div>
+
+    <script type="module" src="./src/main.js?v=1"></script>
+  </body>
+</html>
